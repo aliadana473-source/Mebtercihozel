@@ -41,20 +41,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Test Modu Uyarı Bandı (Yalnızca Yönetici Örnek Veri Modunu Açtığında Görünür) -->
-    <div id="demoBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-sm font-medium sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-center sm:text-left">
-                <i class="fa-solid fa-flask text-slate-900"></i>
-                <span><strong>Test Modu Aktif:</strong> Örnek aday verisi modu açık.</span>
-            </div>
-            <button type="button" id="exitDemoBtn" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-rotate-left"></i>
-                Canlı Verilere Dön
-            </button>
-        </div>
-    </div>
-
     <!-- Üst Kurumsal Başlık (Header) -->
     <header class="bg-gradient-to-r from-navy-900 via-navy-800 to-slate-900 text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
@@ -69,8 +55,8 @@
                                 Özel Eğitim Öğretmenliği
                             </span>
                             <span id="connectionStatus" class="text-xs font-medium bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full border border-emerald-400/20 flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                Hazır
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Canlı Bağlı
                             </span>
                             <span id="adminBadge" class="hidden text-xs font-semibold bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/30 flex items-center gap-1">
                                 <i class="fa-solid fa-shield-halved text-[10px]"></i>
@@ -94,10 +80,6 @@
                     </button>
 
                     <div id="adminHeaderTools" class="hidden flex flex-wrap items-center gap-2">
-                        <button type="button" id="toggleDemoBtn" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-vial text-amber-300"></i>
-                            <span id="toggleDemoBtnText">Örnek Veri</span>
-                        </button>
                         <button type="button" id="exportCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-file-excel"></i>
                             <span>Excel (CSV) İndir</span>
@@ -278,7 +260,7 @@
                                 Toplam: 2.842 (Tam 2.842)
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 mt-0.5">Kontenjanları düzenleyip kaydettiğinizde anlık olarak yansır.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Kontenjanları düzenleyip kaydettiğinizde tüm kullanıcılarda canlı güncellenir.</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -292,7 +274,7 @@
                     </button>
                     <button id="saveQuotasBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Kontenjanları Kaydet</span>
+                        <span>Kontenjanları Kaydet ve Yayınla</span>
                     </button>
                 </div>
             </div>
@@ -381,7 +363,7 @@
                     </div>
                     <div>
                         <h2 class="font-bold text-slate-900 text-base sm:text-lg">Puan ve Tercihini Ekle</h2>
-                        <p class="text-xs text-slate-500">Puanınızı tam olarak girip tercihlerinizi kaydederek anlık sıranızı görün.</p>
+                        <p class="text-xs text-slate-500">Puanınızı tam olarak girip tercihlerinizi kaydederek canlı sıranızı görün.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70 shrink-0">
@@ -406,7 +388,7 @@
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5">
                             <i class="fa-solid fa-shield-halved text-emerald-600 text-[11px] shrink-0"></i>
-                            <span>Gizliliğiniz için adınız sansürlü (Ah*** Yı****) olarak görünür.</span>
+                            <span>Gizliliğiniz için adınız listede sansürlü (Ah*** Yı****) olarak görünür.</span>
                         </p>
                     </div>
 
@@ -633,7 +615,25 @@
     <!-- Toast Bildirim Alanı -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
-    <script>
+    <!-- Firebase Script (Realtime Database Entegrasyonu) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAh3nxZ8E1GawQjC4C07UdyNh4C37M9MQk",
+            authDomain: "projem-aa42f.firebaseapp.com",
+            databaseURL: "https://projem-aa42f-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "projem-aa42f",
+            storageBucket: "projem-aa42f.firebasestorage.app",
+            messagingSenderId: "859073186334",
+            appId: "1:859073186334:web:48a71ffcd26465f0537c0f",
+            measurementId: "G-E3G0347R7P"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
         const ADMIN_PASSWORD = "Cerrahpaşalı";
         const ADMIN_PASSWORD_ALT = "Cerrahpasali";
         const VALID_CITIES = ["İstanbul", "Ankara", "Gaziantep"];
@@ -642,31 +642,24 @@
         const TARGET_TOTAL_QUOTA = 2842;
 
         const LS_MY_IDS_KEY = "mea_ozel_egitim_my_ids_v1";
-        const LS_CANDIDATES_KEY = "mea_ozel_egitim_local_candidates_v1";
-        const LS_QUOTAS_KEY = "mea_ozel_egitim_local_quotas_v1";
 
         const state = {
             isAdmin: false,
-            isDemoActive: false,
             activeFilter: "Tümü",
             searchQuery: "",
             quotas: { ...DEFAULT_QUOTAS },
             liveCandidates: [],
-            demoCandidates: [],
             myCandidateIds: new Set(),
             pendingDeleteId: null
         };
 
         const el = {
+            connectionStatus: document.getElementById('connectionStatus'),
             adminBadge: document.getElementById('adminBadge'),
             openAdminModalBtn: document.getElementById('openAdminModalBtn'),
             adminHeaderTools: document.getElementById('adminHeaderTools'),
-            toggleDemoBtn: document.getElementById('toggleDemoBtn'),
-            toggleDemoBtnText: document.getElementById('toggleDemoBtnText'),
             exportCsvBtn: document.getElementById('exportCsvBtn'),
             logoutAdminBtn: document.getElementById('logoutAdminBtn'),
-            demoBanner: document.getElementById('demoBanner'),
-            exitDemoBtn: document.getElementById('exitDemoBtn'),
 
             istFirstPref: document.getElementById('istFirstPref'),
             istFillText: document.getElementById('istFillText'),
@@ -790,36 +783,6 @@
             }).join(' ');
         }
 
-        function safeLocalGet(key, fallback) {
-            try {
-                const raw = window.localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch {
-                return fallback;
-            }
-        }
-
-        function safeLocalSet(key, value) {
-            try {
-                window.localStorage.setItem(key, JSON.stringify(value));
-            } catch (e) {
-                console.error("Depolama hatası:", e);
-            }
-        }
-
-        function loadMyCandidateIds() {
-            const arr = safeLocalGet(LS_MY_IDS_KEY, []);
-            if (Array.isArray(arr)) {
-                state.myCandidateIds = new Set(arr.map(String));
-            }
-        }
-
-        function saveMyCandidateId(id) {
-            if (!id) return;
-            state.myCandidateIds.add(String(id));
-            safeLocalSet(LS_MY_IDS_KEY, Array.from(state.myCandidateIds));
-        }
-
         function showToast(message, type = "info") {
             const styles = {
                 success: "bg-emerald-600 text-white border-emerald-700",
@@ -858,12 +821,23 @@
             el.formErrorText.textContent = "";
         }
 
-        function getActiveCandidates() {
-            return state.isDemoActive ? state.demoCandidates : state.liveCandidates;
+        function loadMyCandidateIds() {
+            try {
+                const raw = localStorage.getItem(LS_MY_IDS_KEY);
+                if (raw) state.myCandidateIds = new Set(JSON.parse(raw));
+            } catch (e) {}
+        }
+
+        function saveMyCandidateId(id) {
+            if (!id) return;
+            state.myCandidateIds.add(String(id));
+            try {
+                localStorage.setItem(LS_MY_IDS_KEY, JSON.stringify(Array.from(state.myCandidateIds)));
+            } catch (e) {}
         }
 
         function calculatePlacements() {
-            const source = getActiveCandidates();
+            const source = state.liveCandidates;
             const sorted = [...source].sort((a, b) => {
                 if (b.score !== a.score) return b.score - a.score;
                 return (a.createdAt || 0) - (b.createdAt || 0);
@@ -924,8 +898,7 @@
             el.totalQuotaText.textContent = totalQuota.toLocaleString('tr-TR');
             el.totalCandidatesText.textContent = totalCount.toLocaleString('tr-TR');
 
-            const activeList = getActiveCandidates();
-            const myRecord = activeList.find(c => state.myCandidateIds.has(c.id));
+            const myRecord = state.liveCandidates.find(c => state.myCandidateIds.has(c.id));
             if (myRecord) {
                 const displayName = maskName(myRecord.name);
                 el.myRecordInfoText.textContent = `${displayName} — Puan: ${myRecord.scoreText} — Tercihler: ${myRecord.preferences.join(' > ')}`;
@@ -1145,14 +1118,6 @@
             }
         }
 
-        function applyQuotaInputsToState() {
-            state.quotas["İstanbul"] = Math.max(0, parseInt(el.quotaIstanbul.value, 10) || 0);
-            state.quotas["Ankara"] = Math.max(0, parseInt(el.quotaAnkara.value, 10) || 0);
-            state.quotas["Gaziantep"] = Math.max(0, parseInt(el.quotaGaziantep.value, 10) || 0);
-            updateQuotaDiffBadge();
-            recalculateAndRender();
-        }
-
         function validateScoreLive() {
             const raw = el.candidateScore.value.trim();
             if (!raw) {
@@ -1204,30 +1169,42 @@
             return true;
         }
 
-        function loadInitialData() {
-            const savedQuotas = safeLocalGet(LS_QUOTAS_KEY, null);
-            if (savedQuotas && typeof savedQuotas === 'object') {
-                state.quotas = {
-                    "İstanbul": Math.max(0, parseInt(savedQuotas["İstanbul"], 10) || DEFAULT_QUOTAS["İstanbul"]),
-                    "Ankara": Math.max(0, parseInt(savedQuotas["Ankara"], 10) || DEFAULT_QUOTAS["Ankara"]),
-                    "Gaziantep": Math.max(0, parseInt(savedQuotas["Gaziantep"], 10) || DEFAULT_QUOTAS["Gaziantep"])
-                };
-            }
+        // Firebase Canlı Dinleyicileri
+        function setupFirebaseListeners() {
+            const quotasRef = ref(db, 'quotas');
+            onValue(quotasRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    state.quotas = {
+                        "İstanbul": Number(data["İstanbul"]) || DEFAULT_QUOTAS["İstanbul"],
+                        "Ankara": Number(data["Ankara"]) || DEFAULT_QUOTAS["Ankara"],
+                        "Gaziantep": Number(data["Gaziantep"]) || DEFAULT_QUOTAS["Gaziantep"]
+                    };
+                    syncQuotaInputsFromState();
+                    recalculateAndRender();
+                }
+            });
 
-            const savedCands = safeLocalGet(LS_CANDIDATES_KEY, []);
-            state.liveCandidates = Array.isArray(savedCands) ? savedCands : [];
-
-            loadMyCandidateIds();
-            syncQuotaInputsFromState();
-            recalculateAndRender();
+            const candidatesRef = ref(db, 'candidates');
+            onValue(candidatesRef, (snapshot) => {
+                const data = snapshot.val();
+                const list = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        list.push({ ...data[key], id: key });
+                    });
+                }
+                state.liveCandidates = list;
+                recalculateAndRender();
+            });
         }
 
-        // Form Dinleyicileri
+        // Form Gönderimi (Firebase'e Yazma)
         el.candidateScore.addEventListener('input', validateScoreLive);
         el.candidateScore.addEventListener('blur', validateScoreLive);
         [el.pref1, el.pref2, el.pref3].forEach(sel => sel.addEventListener('change', validatePreferencesLive));
 
-        el.form.addEventListener('submit', (e) => {
+        el.form.addEventListener('submit', async (e) => {
             e.preventDefault();
             hideFormError();
 
@@ -1260,8 +1237,7 @@
             const preferences = [el.pref1.value, el.pref2.value, el.pref3.value]
                 .filter(p => p && VALID_CITIES.includes(p));
 
-            const activeList = getActiveCandidates();
-            const isDuplicate = activeList.some(c =>
+            const isDuplicate = state.liveCandidates.some(c =>
                 c.name.toLowerCase() === name.toLowerCase() &&
                 Math.abs(c.score - scoreCheck.value) < 0.000005
             );
@@ -1270,9 +1246,7 @@
                 return;
             }
 
-            const newId = 'cand_' + Date.now();
             const payload = {
-                id: newId,
                 name: name,
                 score: Number(scoreCheck.value),
                 scoreText: scoreCheck.scoreText,
@@ -1280,30 +1254,32 @@
                 createdAt: Date.now()
             };
 
-            if (state.isDemoActive) {
-                state.demoCandidates.push(payload);
-            } else {
-                state.liveCandidates.push(payload);
-                safeLocalSet(LS_CANDIDATES_KEY, state.liveCandidates);
+            el.submitBtn.disabled = true;
+            el.submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Kaydediliyor...</span>`;
+
+            try {
+                const candidatesRef = ref(db, 'candidates');
+                const newRef = push(candidatesRef);
+                await set(newRef, payload);
+                saveMyCandidateId(newRef.key);
+
+                el.form.reset();
+                el.candidateScore.classList.remove('border-rose-500', 'border-emerald-500');
+                el.scoreLiveError.classList.add('hidden');
+                el.scoreStatusIcon.classList.add('hidden');
+                el.prefValidationBadge.className = "mt-2.5 hidden";
+
+                showToast("Tercihiniz canlı sisteme kaydedildi!", "success");
+            } catch (err) {
+                console.error("Firebase kayıt hatası:", err);
+                showToast("Kayıt sırasında hata oluştu. Veritabanı izinlerini kontrol ediniz.", "error");
+            } finally {
+                el.submitBtn.disabled = false;
+                el.submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Tercihimi Kaydet</span>`;
             }
-
-            saveMyCandidateId(newId);
-            recalculateAndRender();
-            showToast("Tercihiniz başarıyla kaydedildi!", "success");
-
-            el.form.reset();
-            el.candidateScore.classList.remove('border-rose-500', 'border-emerald-500');
-            el.scoreLiveError.classList.add('hidden');
-            el.scoreStatusIcon.classList.add('hidden');
-            el.prefValidationBadge.className = "mt-2.5 hidden";
-
-            setTimeout(() => {
-                const row = document.querySelector(`tr[data-row-id="${newId}"]`);
-                if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 250);
         });
 
-        // Filtre Sekmeleri
+        // Sekmeler ve Filtreler
         function setActiveFilter(filterName) {
             state.activeFilter = filterName;
             document.querySelectorAll('.filter-tab').forEach(btn => {
@@ -1372,11 +1348,6 @@
         });
 
         el.logoutAdminBtn.addEventListener('click', () => {
-            if (state.isDemoActive) {
-                state.isDemoActive = false;
-                el.demoBanner.classList.add('hidden');
-                el.toggleDemoBtnText.textContent = "Örnek Veri";
-            }
             setAdminMode(false);
             showToast("Yönetici oturumu kapatıldı.", "info");
         });
@@ -1394,62 +1365,40 @@
                 if (!target) return;
                 const current = parseInt(target.value, 10) || 0;
                 target.value = Math.max(0, Math.min(5000, current + delta));
-                applyQuotaInputsToState();
+                updateQuotaDiffBadge();
             });
         });
 
-        [el.quotaIstanbul, el.quotaAnkara, el.quotaGaziantep].forEach(inp => {
-            inp.addEventListener('input', applyQuotaInputsToState);
-        });
-
         el.distribute2842Btn.addEventListener('click', () => {
-            state.quotas = { ...DEFAULT_QUOTAS };
-            syncQuotaInputsFromState();
-            recalculateAndRender();
+            el.quotaIstanbul.value = DEFAULT_QUOTAS["İstanbul"];
+            el.quotaAnkara.value = DEFAULT_QUOTAS["Ankara"];
+            el.quotaGaziantep.value = DEFAULT_QUOTAS["Gaziantep"];
+            updateQuotaDiffBadge();
         });
 
         el.reset1798Btn.addEventListener('click', () => {
-            state.quotas = { ...OLD_QUOTAS };
-            syncQuotaInputsFromState();
-            recalculateAndRender();
+            el.quotaIstanbul.value = OLD_QUOTAS["İstanbul"];
+            el.quotaAnkara.value = OLD_QUOTAS["Ankara"];
+            el.quotaGaziantep.value = OLD_QUOTAS["Gaziantep"];
+            updateQuotaDiffBadge();
         });
 
-        el.saveQuotasBtn.addEventListener('click', () => {
+        el.saveQuotasBtn.addEventListener('click', async () => {
             if (!state.isAdmin) return;
-            applyQuotaInputsToState();
-            safeLocalSet(LS_QUOTAS_KEY, state.quotas);
-            showToast("Kontenjanlar başarıyla kaydedildi!", "success");
-        });
-
-        // ÖRNEK ADAYLAR KALDIRILDI (Boş Döner)
-        function generateDemoCandidates() {
-            return [];
-        }
-
-        el.toggleDemoBtn.addEventListener('click', () => {
-            if (!state.isAdmin) return;
-            state.isDemoActive = !state.isDemoActive;
-            if (state.isDemoActive) {
-                state.demoCandidates = generateDemoCandidates();
-                el.demoBanner.classList.remove('hidden');
-                el.toggleDemoBtnText.textContent = "Örnek Veriyi Kapat";
-            } else {
-                el.demoBanner.classList.add('hidden');
-                el.toggleDemoBtnText.textContent = "Örnek Veri";
-                showToast("Canlı verilere dönüldü.", "info");
+            const newQuotas = {
+                "İstanbul": Number(el.quotaIstanbul.value) || 0,
+                "Ankara": Number(el.quotaAnkara.value) || 0,
+                "Gaziantep": Number(el.quotaGaziantep.value) || 0
+            };
+            try {
+                await set(ref(db, 'quotas'), newQuotas);
+                showToast("Kontenjanlar tüm kullanıcılara canlı yayınlandı!", "success");
+            } catch (err) {
+                showToast("Kontenjan kaydedilirken hata oluştu.", "error");
             }
-            recalculateAndRender();
         });
 
-        el.exitDemoBtn.addEventListener('click', () => {
-            state.isDemoActive = false;
-            el.demoBanner.classList.add('hidden');
-            el.toggleDemoBtnText.textContent = "Örnek Veri";
-            recalculateAndRender();
-            showToast("Canlı verilere dönüldü.", "info");
-        });
-
-        // Excel / CSV İndirme
+        // Excel İndirme
         el.exportCsvBtn.addEventListener('click', () => {
             const { results } = calculatePlacements();
             if (!results || results.length === 0) {
@@ -1491,12 +1440,11 @@
 
                 showToast("Excel tablosu başarıyla indirildi.", "success");
             } catch (err) {
-                console.error("Excel indirme hatası:", err);
-                showToast("Excel dosyası oluşturulurken bir hata oluştu.", "error");
+                showToast("Excel dosyası oluşturulurken hata oluştu.", "error");
             }
         });
 
-        // Kayıt Silme
+        // Silme İşlemleri
         function requestDeleteCandidate(candidateId, candidateName, isOwnRecord = false) {
             state.pendingDeleteId = candidateId;
             if (isOwnRecord) {
@@ -1508,8 +1456,7 @@
         }
 
         el.deleteMyRecordBannerBtn.addEventListener('click', () => {
-            const activeList = getActiveCandidates();
-            const myRecord = activeList.find(c => state.myCandidateIds.has(c.id));
+            const myRecord = state.liveCandidates.find(c => state.myCandidateIds.has(c.id));
             if (myRecord) {
                 requestDeleteCandidate(myRecord.id, myRecord.name, true);
             }
@@ -1535,29 +1482,27 @@
             el.deleteConfirmModal.classList.add('hidden');
         });
 
-        el.confirmDeleteBtn.addEventListener('click', () => {
+        el.confirmDeleteBtn.addEventListener('click', async () => {
             const id = state.pendingDeleteId;
             if (!id) return;
 
-            if (state.isDemoActive) {
-                state.demoCandidates = state.demoCandidates.filter(c => c.id !== id);
-            } else {
-                state.liveCandidates = state.liveCandidates.filter(c => c.id !== id);
-                safeLocalSet(LS_CANDIDATES_KEY, state.liveCandidates);
+            try {
+                await remove(ref(db, `candidates/${id}`));
+                state.myCandidateIds.delete(id);
+                localStorage.setItem(LS_MY_IDS_KEY, JSON.stringify(Array.from(state.myCandidateIds)));
+                showToast("Kayıt veritabanından silindi.", "success");
+            } catch (err) {
+                showToast("Silme işlemi başarısız.", "error");
+            } finally {
+                state.pendingDeleteId = null;
+                el.deleteConfirmModal.classList.add('hidden');
             }
-
-            state.myCandidateIds.delete(id);
-            safeLocalSet(LS_MY_IDS_KEY, Array.from(state.myCandidateIds));
-
-            recalculateAndRender();
-            showToast("Kayıt başarıyla silindi.", "success");
-
-            state.pendingDeleteId = null;
-            el.deleteConfirmModal.classList.add('hidden');
         });
 
         // Başlat
-        window.addEventListener('DOMContentLoaded', loadInitialData);
+        loadMyCandidateIds();
+        syncQuotaInputsFromState();
+        setupFirebaseListeners();
     </script>
 </body>
 </html>
