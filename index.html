@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEB Akademi – Özel Eğitim Tercih ve Yerleştirme Simülasyonu</title>
+  <title>MEB Akademi - Özel Eğitim Tercih ve Yerleştirme Simülasyonu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body { font-family: 'Inter', sans-serif; }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Üst Bar / Header -->
-  <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-30 border-b border-indigo-950">
+  <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-30 border-b border-indigo-700">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-700/80 border border-indigo-400/30 flex items-center justify-center text-white shadow-inner">
-          <i class="fa-solid fa-graduation-cap text-xl text-amber-400"></i>
+        <div class="w-10 h-10 rounded-xl bg-indigo-700/80 border border-indigo-500 flex items-center justify-center">
+          <i class="fa-solid fa-graduation-cap text-amber-400 text-lg"></i>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">Millî Eğitim Bakanlığı Akademi</h1>
@@ -29,7 +26,7 @@
         </div>
       </div>
       <div class="flex items-center space-x-2">
-        <button id="adminLoginBtn" onclick="toggleAdminModal()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-800/80 hover:bg-indigo-700 text-indigo-100 border border-indigo-600 transition flex items-center gap-1.5 shadow-sm">
+        <button id="adminLoginBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-800/80 hover:bg-indigo-700 text-amber-300 border border-indigo-600 transition flex items-center gap-1.5">
           <i class="fa-solid fa-lock text-amber-400"></i>
           <span id="adminBtnText">Yönetici Girişi</span>
         </button>
@@ -38,930 +35,254 @@
   </header>
 
   <!-- Ana İçerik -->
-  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+  <main class="max-w-6xl mx-auto p-4 flex-1 w-full space-y-4">
 
-    <!-- Kontenjan ve Canlı İstatistik Kartları -->
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-      <!-- İstanbul -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm relative overflow-hidden group hover:border-blue-400 transition cursor-pointer" onclick="filterByCity('İstanbul')">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-600"></div>
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">İstanbul</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Kontenjan: <b id="quota-ist-badge">474</b></span>
-        </div>
-        <div class="mt-3 flex items-baseline justify-between">
-          <div>
-            <div class="text-2xl font-extrabold text-slate-900 tracking-tight" id="count-ist">0</div>
-            <div class="text-[11px] text-slate-500 font-medium">Yerleşen Aday</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-blue-700" id="min-ist">-</div>
-            <div class="text-[10px] text-slate-400 font-medium">Taban Puan</div>
-          </div>
-        </div>
+    <!-- Kontenjan Özeti Kartları -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-500 font-medium">İstanbul</span>
+        <p id="cnt-istanbul" class="text-lg font-bold text-indigo-900">0</p>
       </div>
-
-      <!-- Ankara -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm relative overflow-hidden group hover:border-emerald-400 transition cursor-pointer" onclick="filterByCity('Ankara')">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-600"></div>
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Ankara</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Kontenjan: <b id="quota-ank-badge">1181</b></span>
-        </div>
-        <div class="mt-3 flex items-baseline justify-between">
-          <div>
-            <div class="text-2xl font-extrabold text-slate-900 tracking-tight" id="count-ank">0</div>
-            <div class="text-[11px] text-slate-500 font-medium">Yerleşen Aday</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-emerald-700" id="min-ank">-</div>
-            <div class="text-[10px] text-slate-400 font-medium">Taban Puan</div>
-          </div>
-        </div>
+      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-500 font-medium">Ankara</span>
+        <p id="cnt-ankara" class="text-lg font-bold text-indigo-900">0</p>
       </div>
-
-      <!-- Gaziantep -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm relative overflow-hidden group hover:border-amber-400 transition cursor-pointer" onclick="filterByCity('Gaziantep')">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Gaziantep</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Kontenjan: <b id="quota-gaz-badge">1187</b></span>
-        </div>
-        <div class="mt-3 flex items-baseline justify-between">
-          <div>
-            <div class="text-2xl font-extrabold text-slate-900 tracking-tight" id="count-gaz">0</div>
-            <div class="text-[11px] text-slate-500 font-medium">Yerleşen Aday</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-amber-700" id="min-gaz">-</div>
-            <div class="text-[10px] text-slate-400 font-medium">Taban Puan</div>
-          </div>
-        </div>
+      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-500 font-medium">Gaziantep</span>
+        <p id="cnt-gaziantep" class="text-lg font-bold text-indigo-900">0</p>
       </div>
-
-      <!-- Toplam Kontenjan -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-600"></div>
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Toplam Kontenjan</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Hedef: 2.842</span>
-        </div>
-        <div class="mt-3 flex items-baseline justify-between">
-          <div>
-            <div class="text-2xl font-extrabold text-indigo-900 tracking-tight" id="total-quota-display">2.842</div>
-            <div class="text-[11px] text-slate-500 font-medium">3 İl Toplamı</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-indigo-700" id="total-placed-display">0</div>
-            <div class="text-[10px] text-slate-400 font-medium">Toplam Yerleşen</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Yedek / Kayma (Kontenjan Dışı) -->
-      <div class="col-span-2 lg:col-span-1 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm relative overflow-hidden group hover:border-purple-400 transition cursor-pointer" onclick="filterByCity('Yedek')">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-600"></div>
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Yedek / Kayma</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Kontenjan Dışı</span>
-        </div>
-        <div class="mt-3 flex items-baseline justify-between">
-          <div>
-            <div class="text-2xl font-extrabold text-purple-900 tracking-tight" id="count-unplaced">0</div>
-            <div class="text-[11px] text-slate-500 font-medium">Sırada Bekleyen</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs font-bold text-purple-700" id="max-unplaced">-</div>
-            <div class="text-[10px] text-slate-400 font-medium">En Yüksek Puan</div>
-          </div>
-        </div>
+      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center">
+        <span class="text-xs text-slate-500 font-medium">Yedek / Açıkta</span>
+        <p id="cnt-unplaced" class="text-lg font-bold text-slate-600">0</p>
       </div>
     </div>
 
-    <!-- YÖNETİCİ KONTROL PANELİ (Sadece Cerrahpaşalı girince görünür) -->
-    <div id="adminPanel" class="hidden bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white p-5 rounded-2xl shadow-xl border border-indigo-700/50">
-      <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-indigo-800/80 gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-lg shadow">
-            <i class="fa-solid fa-user-shield"></i>
-          </div>
-          <div>
-            <h2 class="text-base font-bold text-white flex items-center gap-2">
-              Yönetici Kontrol Paneli
-              <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full font-medium">Oturum Açık</span>
-            </h2>
-            <p class="text-xs text-indigo-200">İl kontenjanlarını güncelleyin, excel tablosunu indirin ve kayıtları yönetin.</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="exportToExcel()" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow active:scale-95">
-            <i class="fa-solid fa-file-excel text-sm"></i> Excel (CSV) İndir
-          </button>
-          <button onclick="logoutAdmin()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i> Çıkış
-          </button>
-        </div>
+    <!-- Yönetici Paneli (Gizli / Giriş Yapılınca Açılır) -->
+    <div id="adminPanel" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-amber-900 flex items-center gap-2">
+          <i class="fa-solid fa-user-shield"></i> Yönetici İşlemleri: Yeni Aday Ekle
+        </h2>
+        <span class="text-xs text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Yetkili Modu</span>
       </div>
-
-      <!-- Kontenjan Düzenleme Alanı -->
-      <div class="mt-4 pt-1">
-        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <span class="text-xs font-bold tracking-wider uppercase text-indigo-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-sliders"></i> İl Kontenjanlarını Ayarla
-          </span>
-          <div class="flex items-center gap-2">
-            <span class="text-xs text-indigo-200 font-medium">Aktif Toplam: <b id="adminTotalQuota" class="text-amber-400 font-extrabold text-sm">2842</b></span>
-            <span id="quotaTargetBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">Hedef 2.842 Tam</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <!-- İstanbul Input -->
-          <div class="bg-indigo-950/70 p-3 rounded-xl border border-indigo-800/60">
-            <label class="text-xs font-bold text-slate-200 block mb-1.5">İstanbul Kontenjanı</label>
-            <div class="flex items-center gap-1.5">
-              <button onclick="adjustAdminQuota('ist', -50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-50</button>
-              <button onclick="adjustAdminQuota('ist', -10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-10</button>
-              <input type="number" id="inputQuotaIst" min="0" class="w-full text-center bg-slate-900 border border-indigo-700 rounded-lg py-1.5 px-2 text-sm font-bold text-white focus:outline-none focus:border-amber-400" value="474" onchange="calculateAdminTotal()">
-              <button onclick="adjustAdminQuota('ist', 10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+10</button>
-              <button onclick="adjustAdminQuota('ist', 50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+50</button>
-            </div>
-          </div>
-
-          <!-- Ankara Input -->
-          <div class="bg-indigo-950/70 p-3 rounded-xl border border-indigo-800/60">
-            <label class="text-xs font-bold text-slate-200 block mb-1.5">Ankara Kontenjanı</label>
-            <div class="flex items-center gap-1.5">
-              <button onclick="adjustAdminQuota('ank', -50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-50</button>
-              <button onclick="adjustAdminQuota('ank', -10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-10</button>
-              <input type="number" id="inputQuotaAnk" min="0" class="w-full text-center bg-slate-900 border border-indigo-700 rounded-lg py-1.5 px-2 text-sm font-bold text-white focus:outline-none focus:border-amber-400" value="1181" onchange="calculateAdminTotal()">
-              <button onclick="adjustAdminQuota('ank', 10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+10</button>
-              <button onclick="adjustAdminQuota('ank', 50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+50</button>
-            </div>
-          </div>
-
-          <!-- Gaziantep Input -->
-          <div class="bg-indigo-950/70 p-3 rounded-xl border border-indigo-800/60">
-            <label class="text-xs font-bold text-slate-200 block mb-1.5">Gaziantep Kontenjanı</label>
-            <div class="flex items-center gap-1.5">
-              <button onclick="adjustAdminQuota('gaz', -50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-50</button>
-              <button onclick="adjustAdminQuota('gaz', -10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">-10</button>
-              <input type="number" id="inputQuotaGaz" min="0" class="w-full text-center bg-slate-900 border border-indigo-700 rounded-lg py-1.5 px-2 text-sm font-bold text-white focus:outline-none focus:border-amber-400" value="1187" onchange="calculateAdminTotal()">
-              <button onclick="adjustAdminQuota('gaz', 10)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+10</button>
-              <button onclick="adjustAdminQuota('gaz', 50)" class="w-8 h-8 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-xs">+50</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <button onclick="setScenario(474, 1181, 1187)" class="px-2.5 py-1.5 text-[11px] rounded bg-indigo-800/80 hover:bg-indigo-700 text-indigo-100 border border-indigo-700">2.842 Orantılı Dağıt</button>
-            <button onclick="setScenario(300, 747, 751)" class="px-2.5 py-1.5 text-[11px] rounded bg-indigo-800/80 hover:bg-indigo-700 text-indigo-100 border border-indigo-700">Mevcut Kontenjana Dön (1.798)</button>
-          </div>
-          <button onclick="saveAdminQuotas()" class="px-4 py-2 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-1.5 shadow">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Kontenjanları Kaydet ve Herkese Yayınla
-          </button>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <input id="inputName" type="text" placeholder="Ad Soyad" class="p-2 text-xs border rounded-lg bg-white">
+        <input id="inputScore" type="number" step="0.01" placeholder="KPSS Puanı" class="p-2 text-xs border rounded-lg bg-white">
+        <select id="inputPref1" class="p-2 text-xs border rounded-lg bg-white">
+          <option value="">1. Tercih İl</option>
+          <option value="İstanbul">İstanbul</option>
+          <option value="Ankara">Ankara</option>
+          <option value="Gaziantep">Gaziantep</option>
+        </select>
+        <button id="addCandidateBtn" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2 px-3 rounded-lg transition">
+          Adayı Kaydet
+        </button>
       </div>
     </div>
 
-    <!-- Tercih Giriş Formu ve Mevcut Kayıt Bilgisi -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-      
-      <!-- Kullanıcının Kendi Kaydı Varsa Gösterilen Özel Bilgi & Silme Kutusu -->
-      <div id="myRecordBox" class="hidden mb-6 p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-user-check text-sm"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Sistemde Kayıtlı Tercihiniz Bulunuyor</span>
-                <span class="text-[10px] bg-blue-600 text-white font-bold px-2 py-0.5 rounded-full">(Siz)</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1" id="myRecordSummary">Yükleniyor...</p>
-            </div>
-          </div>
-          <button onclick="deleteMyOwnRecord()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition flex items-center justify-center gap-1.5 shadow-sm shrink-0">
-            <i class="fa-solid fa-trash-can"></i> Kendi Kaydımı Sil
-          </button>
-        </div>
-      </div>
-
-      <div class="border-b border-slate-100 pb-3 mb-4 flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-clipboard-list text-indigo-600"></i>
-            Tercih ve Puan Bildirimi
-          </h2>
-          <p class="text-xs text-slate-500">Puanınızı ve tercihlerinizi girerek canlı simülasyona katılın.</p>
-        </div>
-        <span class="text-[11px] text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full font-medium">3 İl: İstanbul, Ankara, Gaziantep</span>
-      </div>
-
-      <form id="submissionForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Ad Soyad -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">
-              Ad Soyad <span class="text-rose-500">*</span>
-            </label>
-            <input type="text" id="candidateName" required placeholder="Örn: Ahmet Yılmaz" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition">
-            <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-              <i class="fa-solid fa-shield-halved text-emerald-600"></i>
-              <b>Gizlilik Güvencesi:</b> İsminiz diğer adaylara <span class="font-mono text-slate-700 bg-slate-100 px-1 rounded">Ah*** Yı****</span> şeklinde maskelenir.
-            </p>
-          </div>
-
-          <!-- KPSS / AGS Puanı -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">
-              KPSS / AGS Puanı (0 - 100) <span class="text-rose-500">*</span>
-            </label>
-            <input type="text" id="candidateScore" required placeholder="Örn: 89,96268" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 font-mono transition" oninput="validateScoreInput(this)">
-            <p id="scoreValidationNotice" class="text-[11px] text-amber-700 mt-1 font-medium flex items-center gap-1">
-              <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
-              ÖSYM puanınızı virgülden sonra <b>tam 5 basamak</b> olacak şekilde giriniz (Örn: 89,96268).
-            </p>
-          </div>
-        </div>
-
-        <!-- Tercih Seçimleri -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          <!-- 1. Tercih -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">1. Tercih <span class="text-rose-500">*</span></label>
-            <select id="pref1" required onchange="checkPreferences()" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600">
-              <option value="" disabled selected>1. Tercihinizi Seçin</option>
-              <option value="İstanbul">İstanbul</option>
-              <option value="Ankara">Ankara</option>
-              <option value="Gaziantep">Gaziantep</option>
-            </select>
-          </div>
-
-          <!-- 2. Tercih -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">2. Tercih (İsteğe Bağlı)</label>
-            <select id="pref2" onchange="checkPreferences()" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600">
-              <option value="">Tercih Yapmak İstemiyorum</option>
-              <option value="İstanbul">İstanbul</option>
-              <option value="Ankara">Ankara</option>
-              <option value="Gaziantep">Gaziantep</option>
-            </select>
-          </div>
-
-          <!-- 3. Tercih -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">3. Tercih (İsteğe Bağlı)</label>
-            <select id="pref3" onchange="checkPreferences()" class="w-full text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600">
-              <option value="">Tercih Yapmak İstemiyorum</option>
-              <option value="İstanbul">İstanbul</option>
-              <option value="Ankara">Ankara</option>
-              <option value="Gaziantep">Gaziantep</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="prefErrorNotice" class="hidden text-xs text-rose-600 font-semibold flex items-center gap-1.5 p-2 rounded-lg bg-rose-50 border border-rose-200">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Aynı ili birden fazla tercihe yazamazsınız. Lütfen farklı iller seçiniz.</span>
-        </div>
-
-        <div class="pt-2 flex justify-end">
-          <button type="submit" id="submitBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane text-xs"></i>
-            <span>Tercihimi Kaydet ve Sıralamaya Katıl</span>
-          </button>
-        </div>
-      </form>
+    <!-- Arama ve Dışa Aktarma -->
+    <div class="flex flex-col sm:flex-row justify-between gap-2 items-center">
+      <input id="searchInput" type="text" placeholder="Aday adı veya sıra ara..." class="w-full sm:w-72 p-2 text-xs border border-slate-200 rounded-lg shadow-sm">
+      <button id="exportBtn" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-1.5 transition">
+        <i class="fa-solid fa-file-excel"></i> Excel (CSV) Olarak İndir
+      </button>
     </div>
 
-    <!-- Filtreleme ve Canlı Sıralama Tablosu -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-      <!-- Sekmeler / Filtreler -->
-      <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 custom-scrollbar text-xs font-bold">
-          <button onclick="setFilter('all')" id="tab-all" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-sm transition shrink-0">Tüm Liste (<span id="tab-count-all">0</span>)</button>
-          <button onclick="setFilter('İstanbul')" id="tab-ist" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0">İstanbul (<span id="tab-count-ist">0</span>)</button>
-          <button onclick="setFilter('Ankara')" id="tab-ank" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0">Ankara (<span id="tab-count-ank">0</span>)</button>
-          <button onclick="setFilter('Gaziantep')" id="tab-gaz" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0">Gaziantep (<span id="tab-count-gaz">0</span>)</button>
-          <button onclick="setFilter('Yedek')" id="tab-unplaced" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0">Yedek / Kayma (<span id="tab-count-unplaced">0</span>)</button>
-        </div>
-        <div class="relative w-full sm:w-64">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
-          <input type="text" id="searchInput" oninput="renderTable()" placeholder="İsim veya puan ile ara..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-indigo-600">
-        </div>
-      </div>
-
-      <!-- Tablo Alanı -->
+    <!-- Aday Sıralama Tablosu -->
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="bg-slate-100/80 text-slate-600 font-bold uppercase text-[11px] border-b border-slate-200">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
             <tr>
-              <th class="py-3 px-3 sm:px-4 w-12 text-center">Sıra</th>
-              <th class="py-3 px-3 sm:px-4">Aday Adı Soyadı</th>
-              <th class="py-3 px-3 sm:px-4">KPSS / AGS</th>
-              <th class="py-3 px-3 sm:px-4">Tercih Sırası</th>
-              <th class="py-3 px-3 sm:px-4">Yerleşme Durumu</th>
-              <th class="py-3 px-3 sm:px-4 text-center w-20">İşlem</th>
+              <th class="p-3">Sıra</th>
+              <th class="p-3">Ad Soyad</th>
+              <th class="p-3">Puan</th>
+              <th class="p-3">1. Tercih</th>
+              <th class="p-3">Yerleşme Durumu</th>
+              <th id="actionTh" class="p-3 hidden text-center">İşlem</th>
             </tr>
           </thead>
           <tbody id="candidateTableBody" class="divide-y divide-slate-100">
-            <tr>
-              <td colspan="6" class="py-12 text-center text-slate-400">
-                <i class="fa-solid fa-spinner fa-spin text-xl mb-2 text-indigo-500"></i>
-                <p class="text-xs">Veriler yükleniyor...</p>
-              </td>
-            </tr>
+            <!-- Dinamik satırlar -->
           </tbody>
         </table>
       </div>
     </div>
   </main>
 
-  <!-- Yönetici Giriş Modalı -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
-            <i class="fa-solid fa-lock"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-sm">Yönetici Girişi</h3>
-        </div>
-        <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark text-base"></i>
-        </button>
-      </div>
-
-      <div class="py-4 space-y-3">
-        <label class="block text-xs font-semibold text-slate-700">Yönetici Şifresi</label>
-        <input type="password" id="adminPasswordInput" placeholder="Şifrenizi giriniz" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
-        <p id="adminErrorMsg" class="hidden text-xs text-rose-600 font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-circle-exclamation"></i> Hatalı yönetici şifresi!
-        </p>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button onclick="toggleAdminModal()" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition">İptal</button>
-        <button onclick="verifyAdminLogin()" class="px-4 py-2 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">Giriş Yap</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-    Millî Eğitim Bakanlığı Akademi Özel Eğitim Tercih Simülasyonu &bull; Canlı Puan Üstünlüğü Sıralaması
-  </footer>
-
   <script>
-    // --- GENEL DURUM (STATE) ---
-    let candidates = [];
-    let quotas = { ist: 474, ank: 1181, gaz: 1187 };
-    let currentFilter = 'all';
+    const initialCandidates = [
+      { id: 1, name: "Ali Yılmaz", score: 84.50, pref1: "İstanbul" },
+      { id: 2, name: "Ayşe Kaya", score: 82.15, pref1: "Ankara" },
+      { id: 3, name: "Mehmet Demir", score: 80.40, pref1: "Gaziantep" },
+      { id: 4, name: "Fatma Çelik", score: 79.10, pref1: "İstanbul" }
+    ];
+
     let isAdmin = false;
-    const ADMIN_PASS = 'Cerrahpaşalı';
-    const LOCAL_STORAGE_KEY = 'meb_ozel_egitim_candidates_v1';
-    const QUOTA_STORAGE_KEY = 'meb_ozel_egitim_quotas_v1';
-    const MY_ID_KEY = 'meb_sim_my_id';
 
-    // Maskeleme Fonksiyonu (Ahmet Yılmaz -> Ah*** Yı****)
-    function maskName(fullName) {
-      if (!fullName) return '';
-      return fullName.trim().split(' ').map(word => {
-        if (!word) return '';
-        if (word.length <= 2) return word.slice(0, 1) + '*';
-        return word.slice(0, 2) + '*'.repeat(word.length - 2);
-      }).join(' ');
-    }
-
-    // Puan Doğrulama (Tam virgülden sonra 5 basamak)
-    function validateScoreInput(el) {
-      let val = el.value.replace(/,/g, '.').trim();
-      const notice = document.getElementById('scoreValidationNotice');
-      const parts = val.split('.');
-      if (parts.length === 2 && parts[1].length === 5 && !isNaN(val) && parseFloat(val) >= 0 && parseFloat(val) <= 100) {
-        el.classList.remove('border-rose-400', 'bg-rose-50/30');
-        el.classList.add('border-emerald-500', 'bg-emerald-50/20');
-        if (notice) {
-          notice.className = 'text-[11px] text-emerald-600 mt-1 font-medium flex items-center gap-1';
-          notice.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> Puan formatı geçerli (5 basamak).';
-        }
-        return true;
-      } else {
-        el.classList.remove('border-emerald-500', 'bg-emerald-50/20');
-        if (notice) {
-          notice.className = 'text-[11px] text-amber-700 mt-1 font-medium flex items-center gap-1';
-          notice.innerHTML = '<i class="fa-solid fa-circle-exclamation text-amber-600"></i> Virgülden sonra <b>tam 5 basamak</b> zorunludur (Örn: 89,96268).';
-        }
-        return false;
+    function getStoredData() {
+      const data = localStorage.getItem('candidates_data');
+      if (!data) {
+        localStorage.setItem('candidates_data', JSON.stringify(initialCandidates));
+        return initialCandidates;
       }
+      return JSON.parse(data);
     }
 
-    // Tercih Çakışma Kontrolü
-    function checkPreferences() {
-      const p1 = document.getElementById('pref1').value;
-      const p2 = document.getElementById('pref2').value;
-      const p3 = document.getElementById('pref3').value;
-      const err = document.getElementById('prefErrorNotice');
+    function saveStoredData(data) {
+      localStorage.setItem('candidates_data', JSON.stringify(data));
+      renderTable();
+    }
 
-      let selected = [p1, p2, p3].filter(p => p !== '');
-      let hasDuplicate = new Set(selected).size !== selected.length;
+    function calculatePlacements(candidates) {
+      const sorted = [...candidates].sort((a, b) => b.score - a.score);
+      const quotas = { "İstanbul": 2, "Ankara": 2, "Gaziantep": 2 };
+      const counts = { "İstanbul": 0, "Ankara": 0, "Gaziantep": 0, "unplaced": 0 };
 
-      if (hasDuplicate) {
-        err.classList.remove('hidden');
-        return false;
-      } else {
-        err.classList.add('hidden');
-        return true;
+      const placedList = sorted.map((c, index) => {
+        let placedCity = "Yerleşemedi";
+        if (c.pref1 && quotas[c.pref1] && counts[c.pref1] < quotas[c.pref1]) {
+          counts[c.pref1]++;
+          placedCity = c.pref1;
+        } else {
+          counts["unplaced"]++;
+        }
+        return { ...c, generalRank: index + 1, placedCity };
+      });
+
+      document.getElementById('cnt-istanbul').textContent = counts["İstanbul"];
+      document.getElementById('cnt-ankara').textContent = counts["Ankara"];
+      document.getElementById('cnt-gaziantep').textContent = counts["Gaziantep"];
+      document.getElementById('cnt-unplaced').textContent = counts["unplaced"];
+
+      return placedList;
+    }
+
+    function renderTable() {
+      const data = getStoredData();
+      const placed = calculatePlacements(data);
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const tbody = document.getElementById('candidateTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = placed.filter(item => 
+        item.name.toLowerCase().includes(query) || item.generalRank.toString().includes(query)
+      );
+
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        
+        const isPlaced = item.placedCity !== "Yerleşemedi";
+        const badgeClass = isPlaced 
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200" 
+          : "bg-slate-100 text-slate-600 border-slate-200";
+
+        let actionTd = '';
+        if (isAdmin) {
+          actionTd = `<td class="p-3 text-center">
+            <button onclick="deleteCandidate(${item.id})" class="text-rose-600 hover:text-rose-800 text-xs font-semibold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>`;
+        }
+
+        tr.innerHTML = `
+          <td class="p-3 font-semibold text-slate-500">${item.generalRank}</td>
+          <td class="p-3 font-medium text-slate-900">${item.name}</td>
+          <td class="p-3 font-semibold text-indigo-900">${Number(item.score).toFixed(2)}</td>
+          <td class="p-3 text-slate-600">${item.pref1 || '-'}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeClass}">
+              ${item.placedCity}
+            </span>
+          </td>
+          ${actionTd}
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Yönetici Girişi
+    document.getElementById('adminLoginBtn').addEventListener('click', () => {
+      if (isAdmin) {
+        isAdmin = false;
+        document.getElementById('adminBtnText').textContent = "Yönetici Girişi";
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('actionTh').classList.add('hidden');
+        renderTable();
+        return;
       }
-    }
 
-    // Yerleştirme Motoru
-    function calculatePlacements() {
-      let sorted = [...candidates].sort((a, b) => b.score - a.score);
+      const pass = prompt("Yönetici Şifresini Giriniz:");
+      if (pass === "Cerrahpaşalı" || pass === "Cerrahpasali") {
+        isAdmin = true;
+        document.getElementById('adminBtnText').textContent = "Çıkış Yap";
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('actionTh').classList.remove('hidden');
+        renderTable();
+      } else if (pass !== null) {
+        alert("Hatalı şifre!");
+      }
+    });
 
-      let remaining = {
-        'İstanbul': quotas.ist,
-        'Ankara': quotas.ank,
-        'Gaziantep': quotas.gaz
+    // Yeni Aday Ekleme
+    document.getElementById('addCandidateBtn').addEventListener('click', () => {
+      const name = document.getElementById('inputName').value.trim();
+      const score = parseFloat(document.getElementById('inputScore').value);
+      const pref1 = document.getElementById('inputPref1').value;
+
+      if (!name || isNaN(score)) {
+        alert("Lütfen geçerli bir isim ve puan girin.");
+        return;
+      }
+
+      const current = getStoredData();
+      const newCandidate = {
+        id: Date.now(),
+        name: name,
+        score: score,
+        pref1: pref1
       };
 
-      let placedCounts = { 'İstanbul': 0, 'Ankara': 0, 'Gaziantep': 0, 'Yedek': 0 };
-      let cityMin = { 'İstanbul': null, 'Ankara': null, 'Gaziantep': null };
-      let unplacedMax = null;
-
-      let cityRankTrackers = { 'İstanbul': 0, 'Ankara': 0, 'Gaziantep': 0, 'Yedek': 0 };
-
-      sorted.forEach((cand, idx) => {
-        cand.generalRank = idx + 1;
-        let placedCity = null;
-        let placedPrefIndex = null;
-
-        for (let i = 0; i < cand.preferences.length; i++) {
-          let prefCity = cand.preferences[i];
-          if (prefCity && remaining[prefCity] > 0) {
-            placedCity = prefCity;
-            placedPrefIndex = i + 1;
-            remaining[prefCity]--;
-            break;
-          }
-        }
-
-        if (placedCity) {
-          cand.placement = placedCity;
-          cand.placedPrefNum = placedPrefIndex;
-          placedCounts[placedCity]++;
-          cityRankTrackers[placedCity]++;
-          cand.cityRank = cityRankTrackers[placedCity];
-          cityMin[placedCity] = cand.score;
-        } else {
-          cand.placement = 'Yedek';
-          cand.placedPrefNum = null;
-          placedCounts['Yedek']++;
-          cityRankTrackers['Yedek']++;
-          cand.cityRank = cityRankTrackers['Yedek'];
-          if (unplacedMax === null) unplacedMax = cand.score;
-        }
-      });
-
-      // İstatistikleri Arayüze Yazdır
-      document.getElementById('quota-ist-badge').textContent = quotas.ist;
-      document.getElementById('quota-ank-badge').textContent = quotas.ank;
-      document.getElementById('quota-gaz-badge').textContent = quotas.gaz;
-
-      document.getElementById('count-ist').textContent = placedCounts['İstanbul'];
-      document.getElementById('count-ank').textContent = placedCounts['Ankara'];
-      document.getElementById('count-gaz').textContent = placedCounts['Gaziantep'];
-      document.getElementById('count-unplaced').textContent = placedCounts['Yedek'];
-
-      document.getElementById('min-ist').textContent = cityMin['İstanbul'] ? cityMin['İstanbul'].toFixed(5).replace('.', ',') : '-';
-      document.getElementById('min-ank').textContent = cityMin['Ankara'] ? cityMin['Ankara'].toFixed(5).replace('.', ',') : '-';
-      document.getElementById('min-gaz').textContent = cityMin['Gaziantep'] ? cityMin['Gaziantep'].toFixed(5).replace('.', ',') : '-';
-      document.getElementById('max-unplaced').textContent = unplacedMax ? unplacedMax.toFixed(5).replace('.', ',') : '-';
-
-      const totalQuota = quotas.ist + quotas.ank + quotas.gaz;
-      document.getElementById('total-quota-display').textContent = totalQuota.toLocaleString('tr-TR');
-      document.getElementById('total-placed-display').textContent = (placedCounts['İstanbul'] + placedCounts['Ankara'] + placedCounts['Gaziantep']).toLocaleString('tr-TR');
-
-      // Sekme Sayıları
-      document.getElementById('tab-count-all').textContent = sorted.length;
-      document.getElementById('tab-count-ist').textContent = placedCounts['İstanbul'];
-      document.getElementById('tab-count-ank').textContent = placedCounts['Ankara'];
-      document.getElementById('tab-count-gaz').textContent = placedCounts['Gaziantep'];
-      document.getElementById('tab-count-unplaced').textContent = placedCounts['Yedek'];
-
-      return sorted;
-    }
-
-    // Tabloyu Ekrana Çizdir
-    function renderTable() {
-      const placedList = calculatePlacements();
-      const myId = localStorage.getItem(MY_ID_KEY);
-      const search = document.getElementById('searchInput').value.toLowerCase().trim();
-      const tbody = document.getElementById('candidateTableBody');
-
-      // Kendi kaydı kutusunu güncelle
-      updateMyRecordBox(placedList, myId);
-
-      let filtered = placedList;
-
-      if (currentFilter !== 'all') {
-        filtered = filtered.filter(c => c.placement === currentFilter);
-      }
-
-      if (search) {
-        filtered = filtered.filter(c => {
-          let nameMatch = (isAdmin ? c.name : maskName(c.name)).toLowerCase().includes(search);
-          let scoreMatch = c.score.toFixed(5).includes(search);
-          return nameMatch || scoreMatch;
-        });
-      }
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-10 text-center text-slate-400">
-              <i class="fa-regular fa-folder-open text-2xl mb-2"></i>
-              <p class="text-xs">Bu kriterde aday kaydı bulunamadı.</p>
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      let html = '';
-      filtered.forEach(c => {
-        const isMe = (c.id === myId);
-        const displayName = (isAdmin || isMe) ? c.name : maskName(c.name);
-        const scoreStr = c.score.toFixed(5).replace('.', ',');
-
-        let placementBadge = '';
-        if (c.placement === 'İstanbul') {
-          placementBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">İstanbul</span>';
-        } else if (c.placement === 'Ankara') {
-          placementBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Ankara</span>';
-        } else if (c.placement === 'Gaziantep') {
-          placementBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">Gaziantep</span>';
-        } else {
-          placementBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200">Yedek / Kayma</span>';
-        }
-
-        let prefBadge = '-';
-        if (c.placedPrefNum) {
-          prefBadge = `<span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">${c.placedPrefNum}. Tercih</span>`;
-        } else {
-          prefBadge = '<span class="text-[10px] text-slate-400">Yerleşemedi</span>';
-        }
-
-        const rankNumber = (currentFilter === 'all') ? c.generalRank : c.cityRank;
-
-        let actionBtn = '-';
-        if (isAdmin) {
-          actionBtn = `<button onclick="deleteCandidate('${c.id}')" class="px-2 py-1 text-xs text-rose-600 hover:text-white hover:bg-rose-600 rounded border border-rose-200 transition" title="Kaydı Sil"><i class="fa-solid fa-trash-can"></i></button>`;
-        } else if (isMe) {
-          actionBtn = `<button onclick="deleteMyOwnRecord()" class="px-2 py-1 text-xs text-rose-600 hover:text-white hover:bg-rose-600 rounded border border-rose-200 transition font-bold" title="Kendi Kaydımı Sil"><i class="fa-solid fa-trash-can"></i> Sil</button>`;
-        }
-
-        html += `
-          <tr class="${isMe ? 'bg-indigo-50/70 border-l-4 border-indigo-600 font-medium' : 'hover:bg-slate-50'} transition">
-            <td class="py-3 px-3 sm:px-4 text-center font-bold text-slate-600">${rankNumber}.</td>
-            <td class="py-3 px-3 sm:px-4">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-semibold text-slate-900">${displayName}</span>
-                ${isMe ? '<span class="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-xs">(Siz)</span>' : ''}
-              </div>
-            </td>
-            <td class="py-3 px-3 sm:px-4 font-mono font-bold text-slate-800">${scoreStr}</td>
-            <td class="py-3 px-3 sm:px-4">${prefBadge}</td>
-            <td class="py-3 px-3 sm:px-4">${placementBadge}</td>
-            <td class="py-3 px-3 sm:px-4 text-center">${actionBtn}</td>
-          </tr>
-        `;
-      });
-
-      tbody.innerHTML = html;
-    }
-
-    // Kullanıcının kendi kayıt kutusu
-    function updateMyRecordBox(placedList, myId) {
-      const box = document.getElementById('myRecordBox');
-      if (!myId) {
-        box.classList.add('hidden');
-        return;
-      }
-
-      const myCand = placedList.find(c => c.id === myId);
-      if (!myCand) {
-        localStorage.removeItem(MY_ID_KEY);
-        box.classList.add('hidden');
-        return;
-      }
-
-      box.classList.remove('hidden');
-      const summary = document.getElementById('myRecordSummary');
-      const scoreStr = myCand.score.toFixed(5).replace('.', ',');
-      const prefsStr = myCand.preferences.join(' → ');
-      const placeStr = myCand.placement === 'Yedek' ? `${myCand.cityRank}. Yedek (Kayma)` : `${myCand.placement} (${myCand.cityRank}. Sırada - ${myCand.placedPrefNum}. Tercih)`;
-
-      summary.innerHTML = `<b>${myCand.name}</b> &bull; Puan: <b>${scoreStr}</b> &bull; Tercihler: <b>${prefsStr}</b> &bull; Durum: <span class="font-bold text-indigo-700">${placeStr}</span>`;
-    }
-
-    // Filtreleme Değiştir
-    function setFilter(filter) {
-      currentFilter = filter;
-      const tabs = ['all', 'ist', 'ank', 'gaz', 'unplaced'];
-      const map = { 'all': 'all', 'İstanbul': 'ist', 'Ankara': 'ank', 'Gaziantep': 'gaz', 'Yedek': 'unplaced' };
-
-      tabs.forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
-        if (t === map[filter]) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-sm transition shrink-0';
-        } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0';
-        }
-      });
-
-      renderTable();
-    }
-
-    function filterByCity(cityName) {
-      setFilter(cityName);
-      const tableElem = document.getElementById('candidateTableBody');
-      if (tableElem) {
-        tableElem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    // Form Gönderme
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      try {
-        const btn = document.getElementById('submitBtn');
-        const nameInput = document.getElementById('candidateName');
-        const scoreInput = document.getElementById('candidateScore');
-
-        const name = nameInput.value.trim();
-        let rawScore = scoreInput.value.replace(/,/g, '.').trim();
-
-        // 5 basamak doğrulaması
-        const parts = rawScore.split('.');
-        if (parts.length !== 2 || parts[1].length !== 5 || isNaN(rawScore)) {
-          alert('Lütfen KPSS / AGS puanınızı virgülden sonra tam 5 basamak olacak şekilde giriniz! (Örn: 89,96268)');
-          scoreInput.focus();
-          return;
-        }
-
-        const score = parseFloat(rawScore);
-        if (score < 0 || score > 100) {
-          alert('Puan 0 ile 100 arasında olmalıdır.');
-          return;
-        }
-
-        if (!checkPreferences()) {
-          alert('Aynı ili birden fazla kez tercih edemezsiniz.');
-          return;
-        }
-
-        const p1 = document.getElementById('pref1').value;
-        const p2 = document.getElementById('pref2').value;
-        const p3 = document.getElementById('pref3').value;
-
-        if (!p1) {
-          alert('Lütfen en az 1. tercihinizi belirleyiniz.');
-          return;
-        }
-
-        let preferences = [p1];
-        if (p2) preferences.push(p2);
-        if (p3) preferences.push(p3);
-
-        const newId = 'cand_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
-        const newCandidate = {
-          id: newId,
-          name: name,
-          score: score,
-          preferences: preferences,
-          timestamp: Date.now()
-        };
-
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
-
-        candidates.push(newCandidate);
-        saveCandidatesToStorage();
-        localStorage.setItem(MY_ID_KEY, newId);
-
-        nameInput.value = '';
-        scoreInput.value = '';
-        document.getElementById('pref1').value = '';
-        document.getElementById('pref2').value = '';
-        document.getElementById('pref3').value = '';
-
-        alert('Tercihiniz başarıyla kaydedildi! Kendi sıranızı tabloda (Siz) rozetiyle görebilirsiniz.');
-        renderTable();
-      } catch (err) {
-        console.error(err);
-        alert('Kayıt sırasında bir hata oluştu: ' + err.message);
-      } finally {
-        const btn = document.getElementById('submitBtn');
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span>Tercihimi Kaydet ve Sıralamaya Katıl</span>';
-      }
-    }
-
-    // Kendi Kaydını Sil
-    function deleteMyOwnRecord() {
-      const myId = localStorage.getItem(MY_ID_KEY);
-      if (!myId) return;
-
-      if (confirm('Kendi tercihinizi silmek istediğinize emin misiniz? Sildikten sonra doğru bilgilerinizle baştan kayıt yapabilirsiniz.')) {
-        candidates = candidates.filter(c => c.id !== myId);
-        saveCandidatesToStorage();
-        localStorage.removeItem(MY_ID_KEY);
-        alert('Kaydınız başarıyla silindi. Yeni tercih yapabilirsiniz.');
-        renderTable();
-      }
-    }
-
-    // Yönetici Kayıt Silme
-    function deleteCandidate(id) {
-      if (!isAdmin) return;
-      if (confirm('Bu adayı listeden silmek istediğinize emin misiniz?')) {
-        candidates = candidates.filter(c => c.id !== id);
-        saveCandidatesToStorage();
-        renderTable();
-      }
-    }
-
-    // Depolama İşlemleri
-    function saveCandidatesToStorage() {
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(candidates));
-    }
-
-    function loadCandidatesFromStorage() {
-      const data = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (data) {
-        try {
-          candidates = JSON.parse(data);
-        } catch(e) {
-          candidates = [];
-        }
-      } else {
-        candidates = [];
-      }
-
-      const qData = localStorage.getItem(QUOTA_STORAGE_KEY);
-      if (qData) {
-        try {
-          quotas = JSON.parse(qData);
-        } catch(e) {
-          quotas = { ist: 474, ank: 1181, gaz: 1187 };
-        }
-      }
-      syncAdminInputs();
-    }
-
-    // Yönetici İşlemleri
-    function toggleAdminModal() {
-      const modal = document.getElementById('adminModal');
-      const err = document.getElementById('adminErrorMsg');
-      const pass = document.getElementById('adminPasswordInput');
-      err.classList.add('hidden');
-      pass.value = '';
-      modal.classList.toggle('hidden');
-      if (!modal.classList.contains('hidden')) {
-        pass.focus();
-      }
-    }
-
-    function verifyAdminLogin() {
-      const pass = document.getElementById('adminPasswordInput').value;
-      if (pass === ADMIN_PASS) {
-        isAdmin = true;
-        toggleAdminModal();
-        document.getElementById('adminPanel').classList.remove('hidden');
-        document.getElementById('adminBtnText').textContent = 'Yönetici (Açık)';
-        syncAdminInputs();
-        renderTable();
-      } else {
-        document.getElementById('adminErrorMsg').classList.remove('hidden');
-      }
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      document.getElementById('adminPanel').classList.add('hidden');
-      document.getElementById('adminBtnText').textContent = 'Yönetici Girişi';
-      renderTable();
-    }
-
-    function syncAdminInputs() {
-      document.getElementById('inputQuotaIst').value = quotas.ist;
-      document.getElementById('inputQuotaAnk').value = quotas.ank;
-      document.getElementById('inputQuotaGaz').value = quotas.gaz;
-      calculateAdminTotal();
-    }
-
-    function adjustAdminQuota(city, delta) {
-      if (city === 'ist') quotas.ist = Math.max(0, quotas.ist + delta);
-      if (city === 'ank') quotas.ank = Math.max(0, quotas.ank + delta);
-      if (city === 'gaz') quotas.gaz = Math.max(0, quotas.gaz + delta);
-      syncAdminInputs();
-    }
-
-    function calculateAdminTotal() {
-      const ist = parseInt(document.getElementById('inputQuotaIst').value) || 0;
-      const ank = parseInt(document.getElementById('inputQuotaAnk').value) || 0;
-      const gaz = parseInt(document.getElementById('inputQuotaGaz').value) || 0;
-      const total = ist + ank + gaz;
-
-      document.getElementById('adminTotalQuota').textContent = total.toLocaleString('tr-TR');
-      const badge = document.getElementById('quotaTargetBadge');
-      if (total === 2842) {
-        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold';
-        badge.textContent = 'Hedef 2.842 Tam';
-      } else if (total > 2842) {
-        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold';
-        badge.textContent = `+${total - 2842} Fazla`;
-      } else {
-        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold';
-        badge.textContent = `-${2842 - total} Eksik`;
-      }
-    }
-
-    function setScenario(ist, ank, gaz) {
-      quotas.ist = ist;
-      quotas.ank = ank;
-      quotas.gaz = gaz;
-      syncAdminInputs();
-    }
-
-    function saveAdminQuotas() {
-      quotas.ist = parseInt(document.getElementById('inputQuotaIst').value) || 0;
-      quotas.ank = parseInt(document.getElementById('inputQuotaAnk').value) || 0;
-      quotas.gaz = parseInt(document.getElementById('inputQuotaGaz').value) || 0;
-
-      localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(quotas));
-      alert('Kontenjanlar başarıyla güncellendi ve kaydedildi.');
-      renderTable();
-    }
-
-    // Excel (CSV) İndir - Kesintisiz, Hatasız & Türkçe Uyumlu
-    function exportToExcel() {
-      try {
-        const placedList = calculatePlacements();
-        if (!placedList || placedList.length === 0) {
-          alert('Henüz listeye eklenmiş aday kaydı bulunmuyor.');
-          return;
-        }
-
-        let csv = '﻿'; // Excel'de Türkçe karakterlerin (ş, ğ, ı, ö, ç, ü) düzgün görünmesi için UTF-8 BOM
-        csv += 'Genel Sıra;İl Sırası;Ad Soyad;KPSS / AGS Puanı;1. Tercih;2. Tercih;3. Tercih;Yerleştiği İl;Yerleştiği Tercih Sırası
-';
-
-        placedList.forEach(c => {
-          let p1 = c.preferences[0] || '-';
-          let p2 = c.preferences[1] || '-';
-          let p3 = c.preferences[2] || '-';
-          let prefNumStr = c.placedPrefNum ? `${c.placedPrefNum}. Tercih` : 'Yerleşemedi (Yedek)';
-          let scoreStr = c.score.toFixed(5).replace('.', ',');
-          let nameStr = (c.name || '').replace(/"/g, '""');
-
-          csv += `"${c.generalRank}";"${c.cityRank}";"${nameStr}";"${scoreStr}";"${p1}";"${p2}";"${p3}";"${c.placement}";"${prefNumStr}"
-`;
-        });
-
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const dateStr = new Date().toISOString().slice(0, 10);
-        const fileName = `MEB_Akademi_Ozel_Egitim_Tercih_Listesi_${dateStr}.csv`;
-
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(blob, fileName);
-        } else {
-          const downloadUrl = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = downloadUrl;
-          link.download = fileName;
-          link.style.display = 'none';
-          document.body.appendChild(link);
-          link.click();
-          setTimeout(() => {
-            document.body.removeChild(link);
-            window.URL.revokeObjectURL(downloadUrl);
-          }, 500);
-        }
-      } catch (err) {
-        console.error('Excel indirme hatası:', err);
-        alert('Excel indirme sırasında bir hata oluştu: ' + err.message);
-      }
-    }
-
-    // Başlangıç
-    window.addEventListener('DOMContentLoaded', () => {
-      loadCandidatesFromStorage();
-      renderTable();
+      current.push(newCandidate);
+      saveStoredData(current);
+
+      document.getElementById('inputName').value = '';
+      document.getElementById('inputScore').value = '';
+      document.getElementById('inputPref1').value = '';
     });
+
+    // Aday Silme
+    window.deleteCandidate = function(id) {
+      if (!confirm("Bu adayı silmek istediğinize emin misiniz?")) return;
+      const current = getStoredData();
+      const updated = current.filter(c => c.id !== id);
+      saveStoredData(updated);
+    };
+
+    // Arama Girişi
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+
+    // CSV / Excel İndirme
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const data = getStoredData();
+      const placed = calculatePlacements(data);
+
+      let csv = "Genel Sıra;Ad Soyad;Puan;1. Tercih;Yerleştiği İl\n";
+      placed.forEach(c => {
+        csv += `${c.generalRank};${c.name};${Number(c.score).toFixed(2)};${c.pref1 || '-'};${c.placedCity}\n`;
+      });
+
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `MEB_Akademi_Simulasyon_Listesi.csv`;
+      link.click();
+    });
+
+    // Sayfa Yüklendiğinde Tabloyu Başlat
+    window.addEventListener('DOMContentLoaded', renderTable);
   </script>
 </body>
 </html>
