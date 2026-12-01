@@ -41,12 +41,12 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Test Modu Uyarı Bandı -->
+    <!-- Test Modu Uyarı Bandı (Yalnızca Yönetici Örnek Veri Modunu Açtığında Görünür) -->
     <div id="demoBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-sm font-medium sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <i class="fa-solid fa-flask text-slate-900"></i>
-                <span><strong>Test Modu Aktif:</strong> 25 örnek aday verisi görüntüleniyor. Canlı veritabanı etkilenmez.</span>
+                <span><strong>Test Modu Aktif:</strong> Örnek aday verisi modu açık.</span>
             </div>
             <button type="button" id="exitDemoBtn" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
                 <i class="fa-solid fa-rotate-left"></i>
@@ -70,7 +70,7 @@
                             </span>
                             <span id="connectionStatus" class="text-xs font-medium bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full border border-emerald-400/20 flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                Sistem Hazır
+                                Hazır
                             </span>
                             <span id="adminBadge" class="hidden text-xs font-semibold bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/30 flex items-center gap-1">
                                 <i class="fa-solid fa-shield-halved text-[10px]"></i>
@@ -96,7 +96,7 @@
                     <div id="adminHeaderTools" class="hidden flex flex-wrap items-center gap-2">
                         <button type="button" id="toggleDemoBtn" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
                             <i class="fa-solid fa-vial text-amber-300"></i>
-                            <span id="toggleDemoBtnText">Örnek Veri (25)</span>
+                            <span id="toggleDemoBtnText">Örnek Veri</span>
                         </button>
                         <button type="button" id="exportCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-file-excel"></i>
@@ -284,7 +284,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="distribute2842Btn" type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-scale-balanced"></i>
-                        <span>2.842 Orantılı Dağıt (474 / 1181 / 1187)</span>
+                        <span>2.842 Orantılı Dağıt</span>
                     </button>
                     <button id="reset1798Btn" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-rotate-left text-slate-500"></i>
@@ -292,7 +292,7 @@
                     </button>
                     <button id="saveQuotasBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Kontenjanları Kaydet ve Yayınla</span>
+                        <span>Kontenjanları Kaydet</span>
                     </button>
                 </div>
             </div>
@@ -350,7 +350,6 @@
 
         <!-- 3. Bölüm: Aday Tercih Giriş Formu -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-            <!-- Kendi Kaydı Olan Kullanıcı İçin Bilgilendirme ve Silme Paneli -->
             <div id="myExistingRecordBanner" class="hidden mb-5 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/90 rounded-2xl p-4 sm:p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-start gap-3">
@@ -364,7 +363,7 @@
                             </div>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                                 Bilgileriniz: <strong id="myRecordInfoText" class="text-slate-900">—</strong>. 
-                                Yanlış puan veya tercih girdiyseniz kaydınızı silip doğru bilgilerinizle baştan oluşturabilirsiniz.
+                                Yanlış puan veya tercih girdiyseniz kaydınızı silip baştan oluşturabilirsiniz.
                             </p>
                         </div>
                     </div>
@@ -394,7 +393,6 @@
 
             <form id="preferenceForm" class="space-y-4" novalidate>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                    <!-- Ad Soyad -->
                     <div>
                         <label for="candidateName" class="block text-xs font-semibold text-slate-700 mb-1.5">
                             Ad Soyad <span class="text-red-500">*</span>
@@ -408,11 +406,10 @@
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5">
                             <i class="fa-solid fa-shield-halved text-emerald-600 text-[11px] shrink-0"></i>
-                            <span>Gizliliğiniz için listede adınız sansürlü (Ah*** Yı****) olarak görünür.</span>
+                            <span>Gizliliğiniz için adınız sansürlü (Ah*** Yı****) olarak görünür.</span>
                         </p>
                     </div>
 
-                    <!-- KPSS / AGS Puanı -->
                     <div>
                         <label for="candidateScore" class="block text-xs font-semibold text-slate-700 mb-1.5">
                             KPSS / AGS Puanı (0 - 100) <span class="text-red-500">*</span>
@@ -429,14 +426,9 @@
                             <i class="fa-solid fa-circle-exclamation shrink-0"></i>
                             <span>Puanınızı virgülden sonra 5 basamak olacak şekilde tam girmelisiniz (Örn: 89,96268).</span>
                         </p>
-                        <div class="mt-2 bg-amber-50 border border-amber-200/90 text-amber-900 rounded-xl px-3 py-2 text-[11px] leading-relaxed flex items-start gap-2">
-                            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
-                            <span><strong>Önemli Uyarı:</strong> Puanınızı ÖSYM sonuç belgesindeki gibi virgülden sonra 5 basamak olacak şekilde tam giriniz (Örn: <strong>89,96268</strong>). Tam girilmeyen puanlar sistem tarafından kabul edilmez.</span>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Tercih Seçimleri -->
                 <div>
                     <div class="mb-2">
                         <label class="block text-xs font-semibold text-slate-700">
@@ -445,7 +437,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <!-- 1. Tercih -->
                         <div>
                             <label for="pref1" class="block text-[11px] font-semibold text-slate-600 mb-1">
                                 1. Tercih <span class="text-red-500">*</span>
@@ -459,7 +450,6 @@
                             </select>
                         </div>
 
-                        <!-- 2. Tercih -->
                         <div>
                             <label for="pref2" class="block text-[11px] font-semibold text-slate-600 mb-1">
                                 2. Tercih <span class="text-slate-400 font-normal">(İsteğe bağlı)</span>
@@ -473,7 +463,6 @@
                             </select>
                         </div>
 
-                        <!-- 3. Tercih -->
                         <div>
                             <label for="pref3" class="block text-[11px] font-semibold text-slate-600 mb-1">
                                 3. Tercih <span class="text-slate-400 font-normal">(İsteğe bağlı)</span>
@@ -522,7 +511,6 @@
                         <p id="tableSubtitleText" class="text-xs text-slate-500">Puan üstünlüğüne göre anlık hesaplanan genel sıralama</p>
                     </div>
 
-                    <!-- Arama Kutusu -->
                     <div class="relative w-full md:w-72">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                             <i class="fa-solid fa-magnifying-glass text-xs"></i>
@@ -594,8 +582,7 @@
     <!-- Alt Bilgi (Footer) -->
     <footer class="bg-white border-t border-slate-200 mt-8 py-5 px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>Millî Eğitim Akademisi – Özel Eğitim Adayları İçin Bilgilendirme ve Simülasyon Aracıdır. Resmî kurum verisi değildir.</p>
-            <p id="storageModeText" class="text-[11px] text-slate-400 font-mono"></p>
+            <p>Millî Eğitim Akademisi – Özel Eğitim Adayları İçin Bilgilendirme ve Simülasyon Aracıdır.</p>
         </div>
     </footer>
 
@@ -606,9 +593,6 @@
                 <i class="fa-solid fa-lock"></i>
             </div>
             <h3 class="text-base font-bold text-slate-900 text-center">Yönetici Girişi</h3>
-            <p class="text-xs text-slate-500 text-center mt-1">
-                Kontenjan yönetimi, Excel indirme ve kayıt silme araçları için yönetici şifresini giriniz.
-            </p>
             <form id="adminLoginForm" class="mt-4 space-y-3" novalidate>
                 <input type="password" id="adminPinInput" placeholder="Yönetici Şifresi" autocomplete="current-password"
                     class="w-full text-center font-semibold text-base py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-700 focus:bg-white">
@@ -674,7 +658,6 @@
         };
 
         const el = {
-            connectionStatus: document.getElementById('connectionStatus'),
             adminBadge: document.getElementById('adminBadge'),
             openAdminModalBtn: document.getElementById('openAdminModalBtn'),
             adminHeaderTools: document.getElementById('adminHeaderTools'),
@@ -760,8 +743,7 @@
             cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
             confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
 
-            toastContainer: document.getElementById('toastContainer'),
-            storageModeText: document.getElementById('storageModeText')
+            toastContainer: document.getElementById('toastContainer')
         };
 
         function escapeHtml(str) {
@@ -1222,7 +1204,6 @@
             return true;
         }
 
-        // Başlangıçta boş liste ile başlar (Örnek kişiler çıkarıldı)
         function loadInitialData() {
             const savedQuotas = safeLocalGet(LS_QUOTAS_KEY, null);
             if (savedQuotas && typeof savedQuotas === 'object') {
@@ -1233,7 +1214,7 @@
                 };
             }
 
-            const savedCands = safeLocalGet(LS_CANDIDATES_KEY, null);
+            const savedCands = safeLocalGet(LS_CANDIDATES_KEY, []);
             state.liveCandidates = Array.isArray(savedCands) ? savedCands : [];
 
             loadMyCandidateIds();
@@ -1394,7 +1375,7 @@
             if (state.isDemoActive) {
                 state.isDemoActive = false;
                 el.demoBanner.classList.add('hidden');
-                el.toggleDemoBtnText.textContent = "Örnek Veri (25)";
+                el.toggleDemoBtnText.textContent = "Örnek Veri";
             }
             setAdminMode(false);
             showToast("Yönetici oturumu kapatıldı.", "info");
@@ -1440,36 +1421,9 @@
             showToast("Kontenjanlar başarıyla kaydedildi!", "success");
         });
 
-        // Yönetici panelindeki "Örnek Veri (25)" butonu için örnek üretici (yalnızca istendiğinde çalışır)
+        // ÖRNEK ADAYLAR KALDIRILDI (Boş Döner)
         function generateDemoCandidates() {
-            const sampleNames = [
-                "Ahmet Yılmaz", "Ayşe Kaya", "Mehmet Demir", "Fatma Çelik", "Mustafa Şahin",
-                "Zeynep Yıldız", "Emre Aydın", "Elif Özdemir", "Burak Arslan", "Merve Doğan",
-                "Hakan Kılıç", "Seda Aslan", "Oğuzhan Çetin", "Büşra Kara", "Yusuf Koç",
-                "Esra Kurt", "İbrahim Özkan", "Kübra Şimşek", "Furkan Polat", "Gamze Korkmaz",
-                "Enes Çakır", "Tuğba Erdoğan", "Umut Yavuz", "Derya Can", "Serkan Acar"
-            ];
-            const prefCombos = [
-                ["İstanbul", "Ankara", "Gaziantep"],
-                ["Ankara", "İstanbul", "Gaziantep"],
-                ["Gaziantep", "Ankara", "İstanbul"],
-                ["İstanbul", "Ankara"],
-                ["Ankara", "Gaziantep"],
-                ["İstanbul"],
-                ["Gaziantep"]
-            ];
-            const now = Date.now();
-            return sampleNames.map((name, i) => {
-                const rawScore = 92.45123 - (i * 0.63417);
-                return {
-                    id: `demo_${i + 1}`,
-                    name,
-                    score: Number(rawScore.toFixed(5)),
-                    scoreText: formatScoreTR(rawScore),
-                    preferences: prefCombos[i % prefCombos.length],
-                    createdAt: now - (25 - i) * 60000
-                };
-            });
+            return [];
         }
 
         el.toggleDemoBtn.addEventListener('click', () => {
@@ -1479,11 +1433,10 @@
                 state.demoCandidates = generateDemoCandidates();
                 el.demoBanner.classList.remove('hidden');
                 el.toggleDemoBtnText.textContent = "Örnek Veriyi Kapat";
-                showToast("25 örnek aday ile test modu açıldı.", "info");
             } else {
                 el.demoBanner.classList.add('hidden');
-                el.toggleDemoBtnText.textContent = "Örnek Veri (25)";
-                showToast("Normal verilere dönüldü.", "info");
+                el.toggleDemoBtnText.textContent = "Örnek Veri";
+                showToast("Canlı verilere dönüldü.", "info");
             }
             recalculateAndRender();
         });
@@ -1491,9 +1444,9 @@
         el.exitDemoBtn.addEventListener('click', () => {
             state.isDemoActive = false;
             el.demoBanner.classList.add('hidden');
-            el.toggleDemoBtnText.textContent = "Örnek Veri (25)";
+            el.toggleDemoBtnText.textContent = "Örnek Veri";
             recalculateAndRender();
-            showToast("Normal verilere dönüldü.", "info");
+            showToast("Canlı verilere dönüldü.", "info");
         });
 
         // Excel / CSV İndirme
